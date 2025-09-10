@@ -1,0 +1,42 @@
+server:
+  port: 7337
+  servlet:
+    context-path: /api
+spring:
+  application:
+    name: agent
+  profiles:
+    active: local
+  datasource:
+    url: jdbc:postgresql://localhost:5432/agent
+    username: xxx
+    password: xxx
+  ai:
+    dashscope:
+      api-key: xxx
+      chat:
+        options:
+          model: qwen-plus
+    vectorstore:
+      pgvector:
+        index-type: hnsw
+        dimensions: 1536
+        distance-type: cosine_distance
+        max-document-batch-size: 10000
+    mcp:
+      client:
+        sse:
+          connections:
+            server1:
+              url: xxx
+logging:
+  level:
+    org.springframework.ai: DEBUG
+# postgreSQL ??
+postgresql:
+  schema: public
+  vector:
+    table: vector_store
+pgvector:
+  load:
+    enable: true
