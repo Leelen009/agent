@@ -27,8 +27,8 @@ public class PgVectorVectorStoreConfig {
     private boolean loadEnable;
 
     @Bean
-    public VectorStore pgVectorVectorStore(JdbcTemplate jdbcTemplate, EmbeddingModel ollamaEmbeddingModel) {
-        VectorStore vectorStore = PgVectorStore.builder(jdbcTemplate, ollamaEmbeddingModel)
+    public VectorStore pgVectorVectorStore(JdbcTemplate jdbcTemplate, EmbeddingModel dashscopeEmbeddingModel) {
+        VectorStore vectorStore = PgVectorStore.builder(jdbcTemplate, dashscopeEmbeddingModel)
             .dimensions(768)
             .distanceType(PgVectorStore.PgDistanceType.COSINE_DISTANCE)
             .indexType(PgVectorStore.PgIndexType.HNSW)
